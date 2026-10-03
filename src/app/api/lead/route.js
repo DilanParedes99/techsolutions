@@ -1,0 +1,70 @@
+import { NextResponse } from "next/server";
+import { appendLeadToSheet } from "@/lib/googleSheets";
+import { checkRateLimit } from "@/lib/rateLimit";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_ELAPSED_MS = 1500; // un humano no llena un formulario en menos de esto
+
+export async function POST(request) {
+  // Rate limit best-effort por IP (ver limitación documentada en lib/rateLimit.js)
+  const ip = request.headers.get("x-forwarded-for") ?? "unknown";
+  const { allowed } = checkRateLimit(ip);
+  if (!allowed) {
+    return NextResponse.json(
+      { error: "Demasiadas solicitudes. Intenta de nuevo en un momento." },
+      { status: 429 }
+    );
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "JSON inválido." }, { status: 400 });
+  }
+
+  const { name, email, message, company, elapsedMs } = body ?? {};
+
+  // Honeypot: si el campo oculto viene lleno, es un bot. Respondemos 200
+  // igualmente para no darle al bot una señal de que fue detectado.
+  if (company) {
+    return NextResponse.json({ ok: true });
+  }
+
+  // Time-trap: envío demasiado rápido para ser humano.
+  if (typeof elapsedMs === "number" && elapsedMs < MIN_ELAPSED_MS) {
+    return NextResponse.json({ ok: true });
+  }
+
+  // Validación server-side real — nunca confiar en la del cliente.
+  if (
+    typeof name !== "string" ||
+    name.trim().length < 2 ||
+    typeof email !== "string" ||
+    !EMAIL_RE.test(email) ||
+    typeof message !== "string" ||
+    message.trim().length < 5
+  ) {
+    return NextResponse.json(
+      { error: "Datos inválidos. Revisa los campos e intenta de nuevo." },
+      { status: 422 }
+    );
+  }
+
+  try {
+    await appendLeadToSheet({
+      name: name.trim(),
+      email: email.trim(),
+      message: message.trim(),
+      submittedAt: new Date().toISOString(),
+    });
+  } catch (err) {
+    console.error("Error al escribir lead en Google Sheets:", err);
+    return NextResponse.json(
+      { error: "No se pudo procesar la solicitud. Intenta de nuevo." },
+      { status: 502 }
+    );
+  }
+
+  return NextResponse.json({ ok: true });
+}
