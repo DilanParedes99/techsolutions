@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # techsolution — Landing page
 
 Next.js 15 (App Router) + Tailwind CSS. Captura de leads vía formulario →
@@ -67,7 +66,3 @@ npm run dev
   Next.js (build-time, no procesa CSS de usuarios en runtime). Evalúa si tu
   política de seguridad la acepta o si prefieres forzar el fix (implicaría
   downgrade de Next, no recomendado).
-=======
-# techsolutions
-Tech Solutions es elnuevo proyecto de consultoria de software
->>>>>>> 0d36e1e982cbf48424aa65bc1e10028cd7c96fa4
