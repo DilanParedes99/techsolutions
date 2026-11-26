@@ -12,6 +12,36 @@
 }
 
 :focus-visible {
-  outline: 2px solid #6C5CE7;
+  outline: 2px solid #C2410C;
   outline-offset: 2px;
+}
+
+/* El header es sticky: que los anclajes no queden tapados. */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-block text-sm font-semibold uppercase tracking-wider text-accent mb-3;
+  }
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-bold tracking-tight text-ink;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-white transition-colors hover:bg-accent-hover;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink/15 px-6 py-3 font-semibold text-ink transition-colors hover:border-accent hover:text-accent;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Detalle nativo de <details> en el FAQ */
+details > summary::-webkit-details-marker {
+  display: none;
 }

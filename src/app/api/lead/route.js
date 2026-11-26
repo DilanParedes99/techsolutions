@@ -4,6 +4,11 @@ import { checkRateLimit } from "@/lib/rateLimit";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_ELAPSED_MS = 1500; // un humano no llena un formulario en menos de esto
+const MAX_LEN = 2000;
+
+function clean(value) {
+  return typeof value === "string" ? value.trim().slice(0, MAX_LEN) : "";
+}
 
 export async function POST(request) {
   // Rate limit best-effort por IP (ver limitación documentada en lib/rateLimit.js)
@@ -23,7 +28,12 @@ export async function POST(request) {
     return NextResponse.json({ error: "JSON inválido." }, { status: 400 });
   }
 
-  const { name, email, message, company, elapsedMs } = body ?? {};
+  const { company, elapsedMs } = body ?? {};
+  const name = clean(body?.name);
+  const email = clean(body?.email);
+  const phone = clean(body?.phone);
+  const business = clean(body?.business);
+  const message = clean(body?.message);
 
   // Honeypot: si el campo oculto viene lleno, es un bot. Respondemos 200
   // igualmente para no darle al bot una señal de que fue detectado.
@@ -37,14 +47,13 @@ export async function POST(request) {
   }
 
   // Validación server-side real — nunca confiar en la del cliente.
-  if (
-    typeof name !== "string" ||
-    name.trim().length < 2 ||
-    typeof email !== "string" ||
-    !EMAIL_RE.test(email) ||
-    typeof message !== "string" ||
-    message.trim().length < 5
-  ) {
+  // Basta con un medio de contacto: muchos dueños de negocio prefieren WhatsApp.
+  const phoneDigits = phone.replace(/\D/g, "");
+  const emailOk = email === "" || EMAIL_RE.test(email);
+  const phoneOk = phone === "" || phoneDigits.length >= 8;
+  const hasContact = email !== "" || phone !== "";
+
+  if (name.length < 2 || !emailOk || !phoneOk || !hasContact) {
     return NextResponse.json(
       { error: "Datos inválidos. Revisa los campos e intenta de nuevo." },
       { status: 422 }
@@ -53,9 +62,11 @@ export async function POST(request) {
 
   try {
     await appendLeadToSheet({
-      name: name.trim(),
-      email: email.trim(),
-      message: message.trim(),
+      name,
+      email,
+      phone,
+      business,
+      message,
       submittedAt: new Date().toISOString(),
     });
   } catch (err) {
