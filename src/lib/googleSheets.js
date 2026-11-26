@@ -4,8 +4,16 @@ import { google } from "googleapis";
  * Escribe una fila de lead al final del Google Sheet configurado.
  * Requiere que el Sheet esté compartido (permiso Editor) con el email
  * de la Service Account — ver README para el paso a paso.
+ * Columnas: Fecha | Nombre | Correo | Mensaje | Teléfono | Negocio
  */
-export async function appendLeadToSheet({ name, email, message, submittedAt }) {
+export async function appendLeadToSheet({
+  name,
+  email,
+  phone,
+  business,
+  message,
+  submittedAt,
+}) {
   const {
     GOOGLE_SERVICE_ACCOUNT_EMAIL,
     GOOGLE_PRIVATE_KEY,
@@ -29,11 +37,15 @@ export async function appendLeadToSheet({ name, email, message, submittedAt }) {
 
   await sheets.spreadsheets.values.append({
     spreadsheetId: GOOGLE_SHEET_ID,
-    range: "Leads!A:D",
-    valueInputOption: "USER_ENTERED",
+    range: "Leads!A:F",
+    // RAW (no USER_ENTERED): evita que un texto como "=HYPERLINK(...)" enviado
+    // desde el formulario se interprete como fórmula dentro del Sheet.
+    valueInputOption: "RAW",
     insertDataOption: "INSERT_ROWS",
     requestBody: {
-      values: [[submittedAt, name, email, message]],
+      // Teléfono y Negocio van al final (E, F) para no romper hojas que ya
+      // tienen las columnas originales Fecha | Nombre | Correo | Mensaje.
+      values: [[submittedAt, name, email, message, phone, business]],
     },
   });
 }
