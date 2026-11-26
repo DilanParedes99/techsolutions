@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import { leadForm } from "@/content";
 
 const inputClass =
-  "w-full rounded-xl bg-bg border border-border px-4 py-3 text-ink placeholder:text-muted/70 focus:border-accent focus:bg-surface outline-none transition-colors";
+  "w-full rounded-sm bg-bg border border-line px-4 py-3 text-ink placeholder:text-muted/70 focus:border-ink outline-none transition-colors";
 
 export default function LeadForm() {
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error | missing-contact
@@ -58,9 +58,8 @@ export default function LeadForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-success/30 bg-success/10 p-8 text-center">
-        <div className="text-4xl" aria-hidden>🎉</div>
-        <p className="mt-3 font-semibold text-success">{leadForm.successMessage}</p>
+      <div className="rounded-md bg-bg p-8 text-center">
+        <p className="font-medium text-success">{leadForm.successMessage}</p>
       </div>
     );
   }
@@ -83,7 +82,7 @@ export default function LeadForm() {
       </div>
 
       <div>
-        <label htmlFor="name" className="block text-sm font-semibold text-ink mb-1.5">
+        <label htmlFor="name" className="block text-[15px] font-medium text-ink mb-1.5">
           {f.name}
         </label>
         <input id="name" name="name" type="text" required minLength={2} autoComplete="name" className={inputClass} />
@@ -91,13 +90,13 @@ export default function LeadForm() {
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="phone" className="block text-sm font-semibold text-ink mb-1.5">
+          <label htmlFor="phone" className="block text-[15px] font-medium text-ink mb-1.5">
             {f.phone}
           </label>
           <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" className={inputClass} />
         </div>
         <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-ink mb-1.5">
+          <label htmlFor="email" className="block text-[15px] font-medium text-ink mb-1.5">
             {f.email}
           </label>
           <input id="email" name="email" type="email" autoComplete="email" className={inputClass} />
@@ -108,7 +107,7 @@ export default function LeadForm() {
       </p>
 
       <div>
-        <label htmlFor="business" className="block text-sm font-semibold text-ink mb-1.5">
+        <label htmlFor="business" className="block text-[15px] font-medium text-ink mb-1.5">
           {f.business}
         </label>
         <input
@@ -121,7 +120,7 @@ export default function LeadForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm font-semibold text-ink mb-1.5">
+        <label htmlFor="message" className="block text-[15px] font-medium text-ink mb-1.5">
           {f.message} <span className="font-normal text-muted">(opcional)</span>
         </label>
         <textarea
@@ -138,7 +137,7 @@ export default function LeadForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="btn-primary w-full text-lg disabled:opacity-60"
+        className="btn-primary w-full disabled:opacity-60"
       >
         {status === "submitting" ? leadForm.submittingLabel : leadForm.submitLabel}
       </button>

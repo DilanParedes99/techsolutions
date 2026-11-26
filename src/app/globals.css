@@ -2,6 +2,200 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Paletas ─────────────────────────────────────────────────────────────
+   Valores en "R G B" para que Tailwind pueda aplicar transparencias.
+   La paleta activa la pone <html data-palette>; sin atributo se usa "a".
+   Colores de marca: negro #000000, burdeos #6D001A, blanco #FFFFFF.       */
+
+/* A · 60 blanco · 30 negro · 10 burdeos */
+:root,
+[data-palette="a"] {
+  --c-bg: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-line: 230 228 228;
+  --c-ink: 10 10 10;
+  --c-muted: 74 72 72;
+  --c-dark: 10 10 10;
+  --c-on-dark-muted: 184 180 180;
+  --c-glow: 224 96 126;
+  --c-accent: 109 0 26;
+  --c-accent-hover: 138 10 38;
+  --c-on-accent: 255 255 255;
+  --c-accent-text: 109 0 26;
+  --c-accent-soft: 246 230 234;
+  --c-focus: 109 0 26;
+}
+
+/* B · 60 blanco · 30 burdeos · 10 negro */
+[data-palette="b"] {
+  --c-bg: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-line: 236 226 229;
+  --c-ink: 10 10 10;
+  --c-muted: 74 72 72;
+  --c-dark: 109 0 26;
+  --c-on-dark-muted: 240 201 210;
+  --c-glow: 255 255 255;
+  --c-accent: 10 10 10;
+  --c-accent-hover: 40 40 40;
+  --c-on-accent: 255 255 255;
+  --c-accent-text: 109 0 26;
+  --c-accent-soft: 246 230 234;
+  --c-focus: 10 10 10;
+}
+
+/* C · 60 negro · 30 burdeos · 10 blanco (página oscura) */
+[data-palette="c"] {
+  --c-bg: 10 10 10;
+  --c-surface: 22 22 22;
+  --c-line: 48 44 45;
+  --c-ink: 255 255 255;
+  --c-muted: 184 180 180;
+  --c-dark: 109 0 26;
+  --c-on-dark-muted: 240 201 210;
+  --c-glow: 255 255 255;
+  --c-accent: 255 255 255;
+  --c-accent-hover: 232 232 232;
+  --c-on-accent: 10 10 10;
+  --c-accent-text: 240 160 180;
+  --c-accent-soft: 52 18 26;
+  --c-focus: 255 255 255;
+}
+
+/* T · la anterior: 60 gris claro · 30 azul marino · 10 turquesa */
+[data-palette="t"] {
+  --c-bg: 246 248 251;
+  --c-surface: 255 255 255;
+  --c-line: 227 232 239;
+  --c-ink: 11 27 51;
+  --c-muted: 68 83 107;
+  --c-dark: 11 27 51;
+  --c-on-dark-muted: 167 179 198;
+  --c-glow: 14 165 164;
+  --c-accent: 14 165 164;
+  --c-accent-hover: 20 189 188;
+  --c-on-accent: 11 27 51;
+  --c-accent-text: 11 124 123;
+  --c-accent-soft: 221 244 243;
+  --c-focus: 11 124 123;
+}
+
+/* Dentro de las zonas oscuras (.on-dark) el acento cambia para no perderse
+   sobre el 30 %: A usa un burdeos más luminoso y B un botón blanco. */
+.on-dark {
+  --c-accent: var(--c-accent-dk, var(--c-accent));
+  --c-accent-hover: var(--c-accent-dk-hover, var(--c-accent-hover));
+  --c-on-accent: var(--c-on-accent-dk, var(--c-on-accent));
+  --c-focus: var(--c-focus-dk, 255 255 255);
+}
+:root,
+[data-palette="a"] {
+  --c-accent-dk: 192 22 60;
+  --c-accent-dk-hover: 214 36 76;
+  --c-on-accent-dk: 255 255 255;
+}
+[data-palette="b"] {
+  --c-accent-dk: 255 255 255;
+  --c-accent-dk-hover: 240 232 234;
+  --c-on-accent-dk: 109 0 26;
+}
+[data-palette="c"] {
+  --c-accent-dk: 255 255 255;
+  --c-accent-dk-hover: 232 232 232;
+  --c-on-accent-dk: 109 0 26;
+}
+[data-palette="t"] {
+  --c-accent-dk: 14 165 164;
+  --c-accent-dk-hover: 20 189 188;
+  --c-on-accent-dk: 11 27 51;
+}
+
+html {
+  scroll-padding-top: 88px;
+  scroll-padding-bottom: 24px;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--c-focus));
+  box-shadow: 0 0 0 5px rgb(var(--c-bg));
+  outline-offset: 3px;
+}
+
+/* El header es fijo: que los anclajes no queden tapados. */
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-[calc(100%-2.5rem)] max-w-wrap md:w-[calc(100%-5rem)];
+  }
+  .screen {
+    @apply flex min-h-[100svh] flex-col justify-center py-20 md:py-24;
+  }
+  .kicker {
+    @apply mb-4 text-sm font-medium text-accent-deep;
+  }
+  .kicker-dark {
+    @apply mb-4 text-sm font-medium text-glow;
+  }
+  .h2 {
+    @apply text-[2.4rem] leading-[1.05] tracking-display md:text-[3.25rem];
+  }
+  .lead {
+    @apply text-lg leading-relaxed text-muted;
+  }
+
+  /* Un solo par de botones en toda la página. */
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-sm px-6 text-base font-medium
+      transition-[transform,background-color,color] duration-150 ease-out
+      hover:-translate-y-px active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-accent-hover;
+  }
+  .btn-secondary {
+    @apply btn bg-accent-soft text-accent-deep hover:brightness-95;
+  }
+  .btn-on-dark {
+    @apply btn bg-white/10 text-white hover:bg-white/15;
+  }
+  .link {
+    @apply font-medium text-accent-deep underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent-deep;
+  }
+
+  /* Tarjeta que se levanta 2px al pasar el cursor. */
+  .card {
+    @apply rounded-md border border-line bg-surface p-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgba(11,27,51,0.35)];
+  }
+}
+
+/* Entrada del hero, una sola vez al cargar. */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.enter {
+  animation: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.enter-2 { animation-delay: 0.12s; }
+.enter-3 { animation-delay: 0.24s; }
+.enter-4 { animation-delay: 0.36s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Cuadrícula tenue del hero (fondo tecnológico, solo CSS). */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -11,37 +205,6 @@
   }
 }
 
-:focus-visible {
-  outline: 2px solid #C2410C;
-  outline-offset: 2px;
-}
-
-/* El header es sticky: que los anclajes no queden tapados. */
-section[id] {
-  scroll-margin-top: 5rem;
-}
-
-@layer components {
-  .eyebrow {
-    @apply inline-block text-sm font-semibold uppercase tracking-wider text-accent mb-3;
-  }
-  .section-title {
-    @apply font-display text-3xl md:text-4xl font-bold tracking-tight text-ink;
-  }
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-white transition-colors hover:bg-accent-hover;
-  }
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink/15 px-6 py-3 font-semibold text-ink transition-colors hover:border-accent hover:text-accent;
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-
-/* Detalle nativo de <details> en el FAQ */
 details > summary::-webkit-details-marker {
   display: none;
 }
