@@ -9,9 +9,8 @@ export default function WhatsAppButton() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-whatsapp px-5 py-3.5 font-semibold text-white shadow-phone transition-transform hover:scale-105"
+      className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3.5 font-medium text-bg shadow-lg transition-transform hover:-translate-y-px"
     >
-      <span aria-hidden className="text-xl">💬</span>
       <span className="hidden sm:inline">Escríbenos por WhatsApp</span>
       <span className="sm:hidden">WhatsApp</span>
     </a>
