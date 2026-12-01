@@ -24,7 +24,10 @@ npm run dev
    - `private_key` → variable `GOOGLE_PRIVATE_KEY` (tal cual, con los `\n`
      literales incluidos, entre comillas dobles)
 5. Crea un Google Sheet nuevo. En la primera hoja, nómbrala **`Leads`** y
-   agrega los headers en la fila 1: `Fecha | Nombre | Correo | Mensaje`.
+   agrega los headers en la fila 1:
+   `Fecha | Nombre | Correo | Mensaje | Teléfono | Negocio | Origen` (A1 a G1).
+   `Origen` vale `negocios` (formulario del inicio) o `agronext` (formulario
+   de demostración en `/agronext`), para filtrar cada tipo de contacto.
 6. **Comparte el Sheet** (botón "Compartir") con el `client_email` del paso 4,
    dándole permiso de **Editor**. Sin este paso, la API devuelve 403.
 7. El `GOOGLE_SHEET_ID` es el string largo en la URL del Sheet:

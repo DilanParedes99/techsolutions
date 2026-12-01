@@ -5,6 +5,9 @@ import { checkRateLimit } from "@/lib/rateLimit";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_ELAPSED_MS = 1500; // un humano no llena un formulario en menos de esto
 const MAX_LEN = 2000;
+// De qué página llegó el contacto. Lista cerrada: nunca se escribe en la hoja
+// un valor arbitrario enviado por el cliente.
+const SOURCES = new Set(["negocios", "agronext"]);
 
 function clean(value) {
   return typeof value === "string" ? value.trim().slice(0, MAX_LEN) : "";
@@ -34,6 +37,7 @@ export async function POST(request) {
   const phone = clean(body?.phone);
   const business = clean(body?.business);
   const message = clean(body?.message);
+  const source = SOURCES.has(body?.source) ? body.source : "negocios";
 
   // Honeypot: si el campo oculto viene lleno, es un bot. Respondemos 200
   // igualmente para no darle al bot una señal de que fue detectado.
@@ -67,6 +71,7 @@ export async function POST(request) {
       phone,
       business,
       message,
+      source,
       submittedAt: new Date().toISOString(),
     });
   } catch (err) {

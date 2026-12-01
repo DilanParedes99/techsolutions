@@ -1,15 +1,15 @@
-import { faq } from "@/content";
+import { faq as homeFaq } from "@/content";
 
-export default function Faq() {
+export default function Faq({ data = homeFaq, id = "preguntas" }) {
   return (
-    <section id="preguntas" className="screen">
+    <section id={id} className="screen">
       <div className="wrap grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="kicker">{faq.kicker}</p>
-          <h2 className="h2">{faq.headline}</h2>
+          <p className="kicker">{data.kicker}</p>
+          <h2 className="h2">{data.headline}</h2>
         </div>
         <div className="md:col-span-6 md:col-start-7">
-          {faq.items.map((item) => (
+          {data.items.map((item) => (
             <details key={item.q} className="group border-b border-line py-5 first:border-t">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium">
                 {item.q}

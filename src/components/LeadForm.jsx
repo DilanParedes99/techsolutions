@@ -6,10 +6,10 @@ import { leadForm } from "@/content";
 const inputClass =
   "w-full rounded-sm bg-bg border border-line px-4 py-3 text-ink placeholder:text-muted/70 focus:border-ink outline-none transition-colors";
 
-export default function LeadForm() {
+export default function LeadForm({ copy = leadForm, source = "negocios" }) {
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error | missing-contact
   const loadedAt = useRef(Date.now());
-  const f = leadForm.fields;
+  const f = copy.fields;
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -33,6 +33,7 @@ export default function LeadForm() {
       email: form.email.value,
       business: form.business.value,
       message: form.message.value,
+      source,
       // honeypot: los bots suelen rellenar todos los campos, incluido este,
       // que un usuario real nunca ve (está oculto visualmente, no con display:none
       // para evitar heurísticas simples de bots que ignoran display:none).
@@ -59,7 +60,7 @@ export default function LeadForm() {
   if (status === "success") {
     return (
       <div className="rounded-md bg-bg p-8 text-center">
-        <p className="font-medium text-success">{leadForm.successMessage}</p>
+        <p className="font-medium text-success">{copy.successMessage}</p>
       </div>
     );
   }
@@ -132,14 +133,14 @@ export default function LeadForm() {
         />
       </div>
 
-      {status === "error" && <p className="text-sm text-danger">{leadForm.errorMessage}</p>}
+      {status === "error" && <p className="text-sm text-danger">{copy.errorMessage}</p>}
 
       <button
         type="submit"
         disabled={status === "submitting"}
         className="btn-primary w-full disabled:opacity-60"
       >
-        {status === "submitting" ? leadForm.submittingLabel : leadForm.submitLabel}
+        {status === "submitting" ? copy.submittingLabel : copy.submitLabel}
       </button>
     </form>
   );

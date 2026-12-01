@@ -2,11 +2,12 @@
 //
 // Tono: le hablamos al dueño de un negocio, no a un programador. Frases cortas,
 // sin tecnicismos ("deploy", "backend", "full-stack") y sin cifras, clientes
-// ni reseñas inventadas. Cuando haya proyectos reales, se agregan aquí.
+// ni reseñas inventadas. Solo proyectos reales en `projects`.
+// El copy de la página de AgroNext vive en src/content-agronext.js.
 
 export const site = {
   name: "techsolution",
-  tagline: "Páginas web para negocios locales",
+  tagline: "Páginas web y software para negocios",
   // Número de WhatsApp en formato internacional, solo dígitos (ej. "5215512345678").
   // Mientras esté vacío, el botón flotante de WhatsApp no se muestra.
   whatsapp: "",
@@ -15,11 +16,13 @@ export const site = {
   primaryAction: "Pide tu cotización",
 };
 
+// Rutas completas ("/#…") para que el menú funcione también desde /agronext.
 export const nav = [
-  { href: "#ejemplos", label: "Ejemplos" },
-  { href: "#incluye", label: "Qué incluye" },
-  { href: "#paquetes", label: "Paquetes" },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: "/#ejemplos", label: "Ejemplos" },
+  { href: "/#proyectos", label: "Proyectos" },
+  { href: "/#paquetes", label: "Paquetes" },
+  { href: "/agronext", label: "AgroNext" },
+  { href: "/#preguntas", label: "Preguntas" },
 ];
 
 export const hero = {
@@ -127,6 +130,52 @@ export const showcase = {
   note: "También hacemos páginas para florerías, consultorios, gimnasios, estéticas y tiendas.",
 };
 
+// Proyectos reales ya entregados. `screens` son capturas del sitio publicado
+// (public/proyectos). No agregar proyectos sin algo publicado que mostrar.
+export const projects = {
+  kicker: "Proyectos",
+  headline: "Lo que ya construimos",
+  lead: "Además de páginas para negocios, hacemos plataformas a la medida: registros, sistemas para administrar tu operación y resultados en vivo.",
+  items: [
+    {
+      name: "Quiniela Ciudadana Mundial 2026",
+      client: "Marco Polo Aguirre",
+      place: "Morelia, Michoacán",
+      kind: "Plataforma web",
+      summary:
+        "Una dinámica gratuita del Mundial 2026 para los habitantes de Morelia. Cada participante se registraba en la fase del torneo que quería jugar, capturaba sus pronósticos y seguía su lugar en la tabla.",
+      features: [
+        "Registro por fase con folio y opción para recuperarlo",
+        "Pronósticos de cada partido con foto del calendario impreso",
+        "Tabla de posiciones por fase y acumulada",
+        "Acceso con código QR desde el material impreso",
+      ],
+      url: "https://quiniela-drab.vercel.app",
+      urlLabel: "Ver la plataforma",
+      screens: [
+        { src: "/proyectos/quiniela-inicio.jpg", alt: "Pantalla de inicio de la Quiniela Ciudadana Mundial 2026 con la ilustración de Marco Polo Aguirre" },
+        { src: "/proyectos/quiniela-bases.jpg", alt: "Bases oficiales de la quiniela: participantes, registro por fases y puntos" },
+      ],
+    },
+  ],
+};
+
+// Bloque del inicio que lleva a la página del producto.
+export const productTeaser = {
+  kicker: "Nuestro producto",
+  name: "AgroNext",
+  headline: "Software para administrar ranchos, cosechas y empaques",
+  lead: "Un sistema que desarrollamos para el campo: parcelas, cosechas, nómina de cuadrillas, inocuidad, empaque y costos en un solo lugar.",
+  points: [
+    "Costo real por kilo en cada parcela",
+    "Control de carencias y trazabilidad para exportar",
+    "Nómina por jornal o por destajo",
+  ],
+  cta: "Conocer AgroNext",
+  href: "/agronext",
+  image: { src: "/agronext/dashboard.jpg", alt: "Tablero de AgroNext con superficie, cosecha, ventas y mermas" },
+};
+
 export const problems = {
   kicker: "Por qué una página",
   headline: "Tus clientes ya te buscan en el celular",
@@ -232,6 +281,10 @@ export const faq = {
     {
       q: "Ya tengo Facebook, ¿para qué quiero una página?",
       a: "Tu página es tuya: aparece en Google, da más confianza y reúne toda tu información en un solo lugar. Además, se conecta con tus redes.",
+    },
+    {
+      q: "¿Solo hacen páginas web?",
+      a: "No. También hacemos sistemas a la medida: registros, inventarios, citas o tableros para administrar tu negocio. Y tenemos AgroNext, nuestro sistema para el campo.",
     },
     {
       q: "¿Qué pasa si después quiero cambiar algo?",

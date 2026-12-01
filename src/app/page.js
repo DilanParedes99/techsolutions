@@ -3,16 +3,19 @@
   Paleta 60-30-10: 60 % blanco #FFFFFF · 30 % negro · 10 % burdeos #6D001A.
   Lo que se muestra: las páginas que hacemos (maquetas en código de negocios de
   ejemplo en computadora y celular), íconos de línea y una banda oscura.
-  Secciones: hero · ejemplos por giro · por qué (banda oscura) · qué incluye ·
-  paquetes · proceso · preguntas · cotización · cierre.
+  Secciones: hero · ejemplos por giro · proyectos reales · por qué (banda
+  oscura) · qué incluye · paquetes · proceso · AgroNext (banda oscura, lleva a
+  /agronext) · preguntas · cotización · cierre.
 */
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Showcase from "@/components/Showcase";
+import Projects from "@/components/Projects";
 import Problems from "@/components/Problems";
 import Benefits from "@/components/Benefits";
 import Plans from "@/components/Plans";
 import Process from "@/components/Process";
+import ProductTeaser from "@/components/ProductTeaser";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -25,10 +28,12 @@ export default function Home() {
       <main id="contenido">
         <Hero />
         <Showcase />
+        <Projects />
         <Problems />
         <Benefits />
         <Plans />
         <Process />
+        <ProductTeaser />
         <Faq />
         <Contact />
       </main>

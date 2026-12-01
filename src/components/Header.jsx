@@ -1,11 +1,16 @@
-import { site, nav } from "@/content";
+import { site, nav as homeNav } from "@/content";
 import Mark from "./Mark";
 
-export default function Header() {
+// Barra fija. Cada página le pasa su menú y su acción principal; los enlaces
+// del menú llevan la ruta ("/#ejemplos") para funcionar también fuera del inicio.
+export default function Header({
+  nav = homeNav,
+  cta = { label: site.primaryAction, href: "#cotizacion" },
+}) {
   return (
     <header className="fixed inset-x-0 top-0 z-30 on-dark border-b border-white/10 bg-dark text-white">
       <div className="wrap flex h-16 items-center justify-between gap-6">
-        <a href="#top" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+        <a href="/" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
           <Mark />
           {site.name}
         </a>
@@ -16,8 +21,15 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <a href="#cotizacion" className="btn-primary !h-11 !px-5 text-[15px]">
-          {site.primaryAction}
+        <a href={cta.href} className="btn-primary !h-11 shrink-0 !px-5 text-[15px]">
+          {cta.short ? (
+            <>
+              <span className="sm:hidden">{cta.short}</span>
+              <span className="hidden sm:inline">{cta.label}</span>
+            </>
+          ) : (
+            cta.label
+          )}
         </a>
       </div>
     </header>
