@@ -1,7 +1,7 @@
 import { hero, site, examples } from "@/content";
 import { BrowserMock, PhoneMock } from "./SiteMock";
 
-// Hero en azul marino: el texto a la izquierda y, a la derecha, la página de un
+// Hero en negro: el texto a la izquierda y, a la derecha, la página de un
 // negocio de ejemplo en computadora y en celular (lo que vendemos, a la vista).
 export default function Hero() {
   return (

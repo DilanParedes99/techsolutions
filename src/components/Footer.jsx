@@ -1,7 +1,7 @@
 import { footer, site, nav, closing } from "@/content";
 import Mark from "./Mark";
 
-// Cierre en azul marino: la invitación con el botón principal y los enlaces.
+// Cierre en negro: la invitación con el botón principal y los enlaces.
 export default function Footer() {
   return (
     <footer className="on-dark grid-bg bg-dark text-white">

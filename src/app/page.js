@@ -1,6 +1,6 @@
 /*
   Plan (Taste Skill, tipo "software": agencia que vende páginas web)
-  Paleta 60-30-10: 60 % #F6F8FB · 30 % azul marino #0B1B33 · 10 % turquesa #0EA5A4.
+  Paleta 60-30-10: 60 % blanco #FFFFFF · 30 % negro · 10 % burdeos #6D001A.
   Lo que se muestra: las páginas que hacemos (maquetas en código de negocios de
   ejemplo en computadora y celular), íconos de línea y una banda oscura.
   Secciones: hero · ejemplos por giro · por qué (banda oscura) · qué incluye ·
@@ -17,7 +17,6 @@ import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import PaletteSwitcher from "@/components/PaletteSwitcher";
 
 export default function Home() {
   return (
@@ -35,7 +34,6 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppButton />
-      <PaletteSwitcher />
     </>
   );
 }

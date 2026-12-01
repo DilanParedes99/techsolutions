@@ -2,112 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Paletas ─────────────────────────────────────────────────────────────
+/* ── Paleta 60-30-10 ────────────────────────────────────────────────────
+   Colores de marca: negro #000000, burdeos #6D001A, blanco #FFFFFF.
    Valores en "R G B" para que Tailwind pueda aplicar transparencias.
-   La paleta activa la pone <html data-palette>; sin atributo se usa "a".
-   Colores de marca: negro #000000, burdeos #6D001A, blanco #FFFFFF.       */
-
-/* A · 60 blanco · 30 negro · 10 burdeos */
-:root,
-[data-palette="a"] {
+     60 %  blanco   fondo general y tarjetas
+     30 %  negro    hero, banda oscura, paquete destacado y pie
+     10 %  burdeos  botón principal, enlaces y detalles               */
+:root {
   --c-bg: 255 255 255;
   --c-surface: 255 255 255;
   --c-line: 230 228 228;
   --c-ink: 10 10 10;
-  --c-muted: 74 72 72;
+  --c-muted: 74 72 72;            /* 9.1:1 sobre blanco */
   --c-dark: 10 10 10;
-  --c-on-dark-muted: 184 180 180;
-  --c-glow: 224 96 126;
-  --c-accent: 109 0 26;
+  --c-on-dark-muted: 184 180 180; /* 9.6:1 sobre negro */
+  --c-glow: 224 96 126;           /* burdeos claro para detalles sobre negro, 5.8:1 */
+  --c-accent: 109 0 26;           /* #6D001A */
   --c-accent-hover: 138 10 38;
-  --c-on-accent: 255 255 255;
+  --c-on-accent: 255 255 255;     /* 12.6:1 */
   --c-accent-text: 109 0 26;
   --c-accent-soft: 246 230 234;
   --c-focus: 109 0 26;
 }
 
-/* B · 60 blanco · 30 burdeos · 10 negro */
-[data-palette="b"] {
-  --c-bg: 255 255 255;
-  --c-surface: 255 255 255;
-  --c-line: 236 226 229;
-  --c-ink: 10 10 10;
-  --c-muted: 74 72 72;
-  --c-dark: 109 0 26;
-  --c-on-dark-muted: 240 201 210;
-  --c-glow: 255 255 255;
-  --c-accent: 10 10 10;
-  --c-accent-hover: 40 40 40;
-  --c-on-accent: 255 255 255;
-  --c-accent-text: 109 0 26;
-  --c-accent-soft: 246 230 234;
-  --c-focus: 10 10 10;
-}
-
-/* C · 60 negro · 30 burdeos · 10 blanco (página oscura) */
-[data-palette="c"] {
-  --c-bg: 10 10 10;
-  --c-surface: 22 22 22;
-  --c-line: 48 44 45;
-  --c-ink: 255 255 255;
-  --c-muted: 184 180 180;
-  --c-dark: 109 0 26;
-  --c-on-dark-muted: 240 201 210;
-  --c-glow: 255 255 255;
-  --c-accent: 255 255 255;
-  --c-accent-hover: 232 232 232;
-  --c-on-accent: 10 10 10;
-  --c-accent-text: 240 160 180;
-  --c-accent-soft: 52 18 26;
-  --c-focus: 255 255 255;
-}
-
-/* T · la anterior: 60 gris claro · 30 azul marino · 10 turquesa */
-[data-palette="t"] {
-  --c-bg: 246 248 251;
-  --c-surface: 255 255 255;
-  --c-line: 227 232 239;
-  --c-ink: 11 27 51;
-  --c-muted: 68 83 107;
-  --c-dark: 11 27 51;
-  --c-on-dark-muted: 167 179 198;
-  --c-glow: 14 165 164;
-  --c-accent: 14 165 164;
-  --c-accent-hover: 20 189 188;
-  --c-on-accent: 11 27 51;
-  --c-accent-text: 11 124 123;
-  --c-accent-soft: 221 244 243;
-  --c-focus: 11 124 123;
-}
-
-/* Dentro de las zonas oscuras (.on-dark) el acento cambia para no perderse
-   sobre el 30 %: A usa un burdeos más luminoso y B un botón blanco. */
+/* Sobre negro el burdeos de marca casi no se distingue (1.6:1), así que en
+   las zonas oscuras el botón usa un burdeos más luminoso (3.2:1 contra el
+   negro, texto blanco a 6.1:1). */
 .on-dark {
-  --c-accent: var(--c-accent-dk, var(--c-accent));
-  --c-accent-hover: var(--c-accent-dk-hover, var(--c-accent-hover));
-  --c-on-accent: var(--c-on-accent-dk, var(--c-on-accent));
-  --c-focus: var(--c-focus-dk, 255 255 255);
-}
-:root,
-[data-palette="a"] {
-  --c-accent-dk: 192 22 60;
-  --c-accent-dk-hover: 214 36 76;
-  --c-on-accent-dk: 255 255 255;
-}
-[data-palette="b"] {
-  --c-accent-dk: 255 255 255;
-  --c-accent-dk-hover: 240 232 234;
-  --c-on-accent-dk: 109 0 26;
-}
-[data-palette="c"] {
-  --c-accent-dk: 255 255 255;
-  --c-accent-dk-hover: 232 232 232;
-  --c-on-accent-dk: 109 0 26;
-}
-[data-palette="t"] {
-  --c-accent-dk: 14 165 164;
-  --c-accent-dk-hover: 20 189 188;
-  --c-on-accent-dk: 11 27 51;
+  --c-accent: 192 22 60;
+  --c-accent-hover: 214 36 76;
+  --c-on-accent: 255 255 255;
+  --c-focus: 255 255 255;
 }
 
 html {
