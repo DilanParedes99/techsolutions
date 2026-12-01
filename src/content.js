@@ -1,169 +1,177 @@
 // Todo el copy de la landing vive aquí, separado de los componentes.
-// Cambiar texto no debería requerir tocar JSX ni lógica.
 //
-// Regla de tono: le hablamos al dueño de un negocio, no a un programador.
-// Nada de "stack", "deploy", "backend" ni "full-stack". Si una frase
-// necesitaría explicarse, se cambia por lo que el cliente gana con ella.
+// Tono: le hablamos al dueño de un negocio, no a un programador. Frases cortas,
+// sin tecnicismos ("deploy", "backend", "full-stack") y sin cifras, clientes
+// ni reseñas inventadas. Cuando haya proyectos reales, se agregan aquí.
 
 export const site = {
   name: "techsolution",
-  tagline: "Páginas web para negocios que quieren crecer",
+  tagline: "Páginas web para negocios locales",
   // Número de WhatsApp en formato internacional, solo dígitos (ej. "5215512345678").
   // Mientras esté vacío, el botón flotante de WhatsApp no se muestra.
   whatsapp: "",
   whatsappMessage: "Hola, me interesa una página web para mi negocio.",
+  // La acción principal: se escribe igual en el menú, el hero y el cierre.
+  primaryAction: "Pide tu cotización",
 };
 
 export const nav = [
-  { href: "#beneficios", label: "Qué incluye" },
+  { href: "#ejemplos", label: "Ejemplos" },
+  { href: "#incluye", label: "Qué incluye" },
   { href: "#paquetes", label: "Paquetes" },
   { href: "#preguntas", label: "Preguntas" },
 ];
 
 export const hero = {
-  eyebrow: "Para negocios chicos y medianos",
-  headline: "Que más clientes encuentren tu negocio.",
-  subhead:
-    "Creamos la página web de tu barbería, pastelería, taller o tienda: que aparezca en Google, se vea bien en el celular y que tus clientes te escriban por WhatsApp con un solo toque.",
-  ctaLabel: "Quiero mi página",
-  secondaryCtaLabel: "Ver paquetes",
-  highlights: [
-    "Sin conocimientos técnicos",
-    "Lista en días, no en meses",
-    "Te acompañamos después",
-  ],
-  // Ejemplos que rotan en el celular del hero. Son negocios ficticios de muestra.
-  showcase: [
-    {
-      kind: "Barbería",
-      name: "Barbería El Bigote",
-      emoji: "💈",
-      color: "#1E3A5F",
-      tagline: "Cortes clásicos y modernos",
-      items: ["Corte de cabello", "Arreglo de barba", "Corte + barba"],
-      button: "Agendar cita",
-    },
-    {
-      kind: "Pastelería",
-      name: "Pastelería Dulce Hogar",
-      emoji: "🎂",
-      color: "#B4436C",
-      tagline: "Pasteles para cada celebración",
-      items: ["Pasteles de cumpleaños", "Cupcakes", "Pedidos especiales"],
-      button: "Hacer un pedido",
-    },
-    {
-      kind: "Gasolinera",
-      name: "Servicio La Carretera",
-      emoji: "⛽",
-      color: "#1F7A4D",
-      tagline: "Abierto las 24 horas",
-      items: ["Precios del día", "Tienda de conveniencia", "Facturación"],
-      button: "Ver promociones",
-    },
-    {
-      kind: "Taller",
-      name: "Taller Mecánico Hermanos Ruiz",
-      emoji: "🔧",
-      color: "#9A4A12",
-      tagline: "Tu auto en buenas manos",
-      items: ["Afinación", "Frenos", "Diagnóstico"],
-      button: "Pedir cotización",
-    },
-  ],
+  kicker: "Para negocios chicos y medianos",
+  headline: "Páginas web para los negocios de tu colonia",
+  lead: "Hacemos la página de tu barbería, panadería, taller o restaurante: aparece en Google, se ve bien en el celular y tus clientes te escriben por WhatsApp.",
+  fact: "Cotización sin costo · Respuesta en menos de 24 horas hábiles",
+  secondaryLabel: "Ver ejemplos",
+};
+
+// Negocios ficticios de muestra: así se vería la página de cada giro.
+// `icon` es una clave de components/Icon.jsx.
+export const examples = [
+  {
+    kind: "Barbería",
+    icon: "scissors",
+    name: "Barbería El Bigote",
+    domain: "barberiaelbigote.mx",
+    color: "#1E3A5F",
+    tint: "#E8EEF6",
+    headline: "Cortes clásicos y modernos",
+    text: "Agenda tu cita en un minuto y llega sin esperar.",
+    items: [
+      { title: "Corte de cabello", text: "Con máquina o tijera" },
+      { title: "Arreglo de barba", text: "Toalla caliente incluida" },
+      { title: "Corte y barba", text: "El paquete completo" },
+    ],
+    button: "Agendar cita",
+    hours: "Lun a sáb · 10:00 a 20:00",
+  },
+  {
+    kind: "Panadería",
+    icon: "cake",
+    name: "Panadería La Espiga",
+    domain: "panaderialaespiga.mx",
+    color: "#9D3C5E",
+    tint: "#F7E9EE",
+    headline: "Pan dulce recién horneado",
+    text: "Encarga tu pastel o tu pedido para eventos por WhatsApp.",
+    items: [
+      { title: "Pan dulce", text: "Conchas, cuernitos y más" },
+      { title: "Pasteles", text: "Por encargo" },
+      { title: "Eventos", text: "Pedidos grandes" },
+    ],
+    button: "Hacer un pedido",
+    hours: "Todos los días · 7:00 a 21:00",
+  },
+  {
+    kind: "Taller",
+    icon: "wrench",
+    name: "Taller Hermanos Ruiz",
+    domain: "tallerhermanosruiz.mx",
+    color: "#8A4410",
+    tint: "#F6ECE3",
+    headline: "Tu auto en buenas manos",
+    text: "Pide tu cotización antes de llevar el auto.",
+    items: [
+      { title: "Afinación", text: "Servicio completo" },
+      { title: "Frenos", text: "Revisión y cambio" },
+      { title: "Diagnóstico", text: "Con escáner" },
+    ],
+    button: "Pedir cotización",
+    hours: "Lun a vie · 9:00 a 18:00",
+  },
+  {
+    kind: "Gasolinera",
+    icon: "fuel",
+    name: "Servicio La Carretera",
+    domain: "serviciolacarretera.mx",
+    color: "#1F6B47",
+    tint: "#E6F2EC",
+    headline: "Abierto las 24 horas",
+    text: "Consulta servicios, facturación y cómo llegar.",
+    items: [
+      { title: "Facturación", text: "En línea" },
+      { title: "Tienda", text: "De conveniencia" },
+      { title: "Servicios", text: "Aire y agua" },
+    ],
+    button: "Cómo llegar",
+    hours: "Abierto las 24 horas",
+  },
+  {
+    kind: "Restaurante",
+    icon: "utensils",
+    name: "Fonda Doña Lupe",
+    domain: "fondadonalupe.mx",
+    color: "#A3480C",
+    tint: "#F8ECE2",
+    headline: "Comida casera todos los días",
+    text: "Consulta el menú del día y pide para llevar.",
+    items: [
+      { title: "Menú del día", text: "Sopa, guisado y agua" },
+      { title: "Para llevar", text: "Pide por WhatsApp" },
+      { title: "Eventos", text: "Comida para grupos" },
+    ],
+    button: "Ver el menú",
+    hours: "Lun a sáb · 13:00 a 18:00",
+  },
+];
+
+export const showcase = {
+  kicker: "Ejemplos",
+  headline: "Así se vería la página de tu negocio",
+  lead: "Tu información, tus servicios y un botón para que te escriban. Elige un giro para ver el ejemplo en computadora y en celular.",
+  note: "También hacemos páginas para florerías, consultorios, gimnasios, estéticas y tiendas.",
 };
 
 export const problems = {
-  eyebrow: "¿Te suena familiar?",
-  headline: "Hoy tus clientes te buscan en internet. ¿Te están encontrando?",
+  kicker: "Por qué una página",
+  headline: "Tus clientes ya te buscan en el celular",
+  lead: "Y si no te encuentran, encuentran a alguien más.",
   items: [
     {
-      icon: "🔍",
       title: "Te buscan y no apareces",
-      text: "Alguien busca “pastelería cerca de mí” y encuentra a tu competencia, no a ti.",
+      text: "Alguien busca “panadería cerca de mí” y encuentra a tu competencia, no a ti.",
     },
     {
-      icon: "💬",
-      title: "Siempre las mismas preguntas",
-      text: "¿A qué hora abren? ¿Dónde están? ¿Cuánto cuesta? Respondes lo mismo todo el día.",
+      title: "Contestas lo mismo todo el día",
+      text: "¿A qué hora abren? ¿Dónde están? ¿Cuánto cuesta? Tu página lo responde por ti.",
     },
     {
-      icon: "📱",
-      title: "Solo dependes de redes sociales",
-      text: "Tu Facebook o Instagram ayudan, pero no son tuyos y no te dan la misma confianza.",
+      title: "Tus redes no son tuyas",
+      text: "Facebook e Instagram ayudan, pero una página propia da más confianza y aparece en Google.",
     },
-  ],
-};
-
-export const audience = {
-  eyebrow: "Para quién es",
-  headline: "Hecho para negocios como el tuyo",
-  subhead:
-    "No importa si tienes un local o diez. Si tienes clientes, una página web te ayuda a conseguir más.",
-  businesses: [
-    { emoji: "💈", name: "Barberías y estéticas" },
-    { emoji: "🎂", name: "Pastelerías y panaderías" },
-    { emoji: "⛽", name: "Gasolineras" },
-    { emoji: "🌮", name: "Restaurantes y fondas" },
-    { emoji: "🔧", name: "Talleres mecánicos" },
-    { emoji: "🦷", name: "Consultorios" },
-    { emoji: "🛍️", name: "Tiendas y boutiques" },
-    { emoji: "🏋️", name: "Gimnasios" },
   ],
 };
 
 export const benefits = {
-  eyebrow: "Qué incluye",
-  headline: "Todo lo que tu negocio necesita para vender más",
+  kicker: "Qué incluye",
+  headline: "Todo lo que tu negocio necesita para recibir clientes",
   items: [
-    {
-      icon: "📍",
-      title: "Apareces en Google y Maps",
-      text: "Tus clientes te encuentran cuando buscan lo que vendes en tu zona.",
-    },
-    {
-      icon: "💬",
-      title: "Botón directo a WhatsApp",
-      text: "Con un toque, te escriben para pedir, agendar o preguntar.",
-    },
-    {
-      icon: "📱",
-      title: "Se ve perfecto en el celular",
-      text: "Casi todos tus clientes te van a ver desde su teléfono. Lo cuidamos.",
-    },
-    {
-      icon: "📋",
-      title: "Tu menú, catálogo o precios",
-      text: "Muestra lo que ofreces con fotos, para que te elijan antes de llegar.",
-    },
-    {
-      icon: "🕒",
-      title: "Horario y ubicación siempre a la vista",
-      text: "Menos preguntas repetidas y menos clientes que llegan cuando ya cerraste.",
-    },
-    {
-      icon: "⭐",
-      title: "Una imagen profesional",
-      text: "Una página propia transmite confianza y te distingue de la competencia.",
-    },
+    { icon: "map-pin", title: "Apareces en Google y en Maps", text: "Te encuentran cuando buscan lo que vendes en tu zona." },
+    { icon: "message", title: "Botón directo a WhatsApp", text: "Con un toque te escriben para pedir, agendar o preguntar." },
+    { icon: "phone", title: "Hecha para el celular", text: "Casi todos tus clientes te van a ver desde su teléfono." },
+    { icon: "list", title: "Tu menú, catálogo o precios", text: "Muestra lo que ofreces antes de que lleguen." },
+    { icon: "clock", title: "Horario y ubicación a la vista", text: "Menos preguntas repetidas y nadie llega cuando ya cerraste." },
+    { icon: "refresh", title: "Cambios cuando los necesites", text: "Precios, horarios o promociones: nos avisas y lo cambiamos." },
   ],
 };
 
-// Sin precios aquí a propósito: se cotiza según el negocio.
-// Los paquetes muestran el camino para crecer poco a poco.
+// Sin precios a propósito: se cotiza según el negocio.
 export const plans = {
-  eyebrow: "Paquetes",
-  headline: "Empieza con lo que necesitas hoy y crece cuando estés listo",
-  subhead:
-    "Cada paquete se puede ampliar después. No tienes que pagar hoy por lo que todavía no usas.",
-  note: "Te damos una cotización sin costo y sin compromiso según tu negocio.",
-  ctaLabel: "Pedir cotización",
+  kicker: "Paquetes",
+  headline: "Empieza con lo que necesitas y crece después",
+  lead: "Cada paquete se puede ampliar más adelante. No pagas hoy por lo que todavía no usas.",
+  note: "Te damos una cotización sin costo y sin compromiso.",
   items: [
     {
       name: "Presencia",
       for: "Para empezar a aparecer en internet",
       features: [
-        "Página de una sección con tu información",
+        "Una página con tu información",
         "Botón de WhatsApp y llamada",
         "Horario, ubicación y mapa",
         "Alta en Google Maps",
@@ -172,11 +180,10 @@ export const plans = {
     {
       name: "Crecimiento",
       for: "Para mostrar todo lo que ofreces",
-      highlight: true,
       badge: "Recomendado",
       features: [
         "Todo lo de Presencia",
-        "Varias secciones: servicios, galería, nosotros",
+        "Servicios, galería y quiénes somos",
         "Menú, catálogo o lista de precios",
         "Formulario de contacto",
         "Cambios de contenido cada mes",
@@ -187,75 +194,57 @@ export const plans = {
       for: "Para recibir pedidos o citas",
       features: [
         "Todo lo de Crecimiento",
-        "Pedidos o reservaciones en línea",
-        "Promociones y temporadas",
-        "Reporte de cuántas personas te visitan",
-        "Acompañamiento para seguir creciendo",
+        "Pedidos o citas en línea",
+        "Promociones por temporada",
+        "Reporte de visitas a tu página",
       ],
     },
   ],
 };
 
 export const process = {
-  eyebrow: "Cómo trabajamos",
-  headline: "Fácil, de principio a fin",
+  kicker: "Cómo trabajamos",
+  headline: "Cuatro pasos, sin tecnicismos",
   steps: [
-    {
-      step: "1",
-      title: "Platicamos",
-      description: "Nos cuentas de tu negocio y lo que quieres lograr. Sin tecnicismos.",
-    },
-    {
-      step: "2",
-      title: "Diseñamos",
-      description: "Te mostramos cómo se verá tu página y la ajustamos hasta que te encante.",
-    },
-    {
-      step: "3",
-      title: "Publicamos",
-      description: "Tu página queda en línea y lista para que tus clientes te encuentren.",
-    },
-    {
-      step: "4",
-      title: "Te acompañamos",
-      description: "Hacemos cambios cuando los necesites y te ayudamos a crecer.",
-    },
+    { icon: "message", title: "Platicamos", text: "Nos cuentas de tu negocio y lo que quieres lograr." },
+    { icon: "pen", title: "Diseñamos", text: "Te mostramos cómo se verá tu página y la ajustamos contigo." },
+    { icon: "rocket", title: "Publicamos", text: "Tu página queda en línea, lista para que te encuentren." },
+    { icon: "handshake", title: "Te acompañamos", text: "Hacemos los cambios que necesites y te ayudamos a crecer." },
   ],
 };
 
 export const faq = {
-  eyebrow: "Preguntas frecuentes",
-  headline: "Lo que nos suelen preguntar",
+  kicker: "Preguntas",
+  headline: "Lo que nos preguntan antes de empezar",
   items: [
     {
       q: "¿Cuánto cuesta una página web?",
-      a: "Depende de lo que necesite tu negocio. Platicamos contigo y te damos una cotización clara, sin costo y sin compromiso, antes de empezar.",
+      a: "Depende de lo que necesite tu negocio. Platicamos contigo y te damos una cotización clara, sin costo, antes de empezar.",
     },
     {
       q: "No sé nada de computadoras, ¿puedo tener mi página?",
-      a: "Claro. Nosotros nos encargamos de todo. Tú solo nos cuentas de tu negocio y nos mandas tus fotos.",
+      a: "Sí. Nosotros nos encargamos de todo; tú solo nos cuentas de tu negocio y nos mandas tus fotos.",
     },
     {
       q: "¿Cuánto tiempo tarda?",
       a: "Una página sencilla puede estar lista en pocos días. Las más completas toman un poco más; te damos una fecha desde el inicio.",
     },
     {
-      q: "Ya tengo Facebook o Instagram, ¿para qué quiero una página?",
-      a: "Las redes ayudan, pero tu página es tuya: aparece en Google, da más confianza y reúne toda tu información en un solo lugar. Además, se conectan entre sí.",
+      q: "Ya tengo Facebook, ¿para qué quiero una página?",
+      a: "Tu página es tuya: aparece en Google, da más confianza y reúne toda tu información en un solo lugar. Además, se conecta con tus redes.",
     },
     {
       q: "¿Qué pasa si después quiero cambiar algo?",
-      a: "Nos avisas y lo cambiamos. Precios, horarios, fotos o promociones: tu página crece contigo.",
+      a: "Nos avisas y lo cambiamos: precios, horarios, fotos o promociones.",
     },
   ],
 };
 
 export const leadForm = {
-  eyebrow: "Contacto",
-  headline: "Platiquemos de tu negocio",
-  subhead:
-    "Déjanos tus datos y te contactamos en menos de 24 horas hábiles. La primera plática y la cotización no tienen costo.",
-  reassurance: [
+  kicker: "Cotización",
+  headline: "Cuéntanos de tu negocio",
+  lead: "Déjanos tus datos y te contactamos en menos de 24 horas hábiles. La primera plática y la cotización no tienen costo.",
+  points: [
     "Sin compromiso",
     "Te respondemos por WhatsApp o correo",
     "Tus datos no se comparten con nadie",
@@ -265,17 +254,22 @@ export const leadForm = {
     phone: "WhatsApp o teléfono",
     email: "Correo electrónico",
     business: "¿Qué tipo de negocio tienes?",
-    businessPlaceholder: "Ej. barbería, pastelería, taller…",
+    businessPlaceholder: "Barbería, panadería, taller…",
     message: "¿Qué te gustaría lograr con tu página?",
-    messagePlaceholder: "Ej. que me encuentren en Google y me pidan por WhatsApp",
+    messagePlaceholder: "Que me encuentren en Google y me pidan por WhatsApp",
     contactHint: "Déjanos al menos un teléfono o un correo.",
   },
-  submitLabel: "Quiero que me contacten",
+  submitLabel: "Enviar mis datos",
   submittingLabel: "Enviando…",
-  successMessage: "¡Listo! Recibimos tus datos. Te contactamos en menos de 24 horas hábiles.",
-  errorMessage: "Algo falló al enviar. Intenta de nuevo o escríbenos por WhatsApp.",
+  successMessage: "Recibimos tus datos. Te contactamos en menos de 24 horas hábiles.",
+  errorMessage: "No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.",
+};
+
+export const closing = {
+  headline: "Tu negocio merece que lo encuentren",
+  lead: "Una plática de 15 minutos basta para saber qué necesitas.",
 };
 
 export const footer = {
-  copy: `© ${new Date().getFullYear()} techsolution. Todos los derechos reservados.`,
+  copy: `© ${new Date().getFullYear()} techsolution`,
 };

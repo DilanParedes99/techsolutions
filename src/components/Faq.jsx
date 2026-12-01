@@ -2,28 +2,25 @@ import { faq } from "@/content";
 
 export default function Faq() {
   return (
-    <section id="preguntas" className="px-6 py-20">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center">
-          <span className="eyebrow">{faq.eyebrow}</span>
-          <h2 className="section-title">{faq.headline}</h2>
+    <section id="preguntas" className="screen">
+      <div className="wrap grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <p className="kicker">{faq.kicker}</p>
+          <h2 className="h2">{faq.headline}</h2>
         </div>
-        <div className="mt-12 space-y-3">
+        <div className="md:col-span-6 md:col-start-7">
           {faq.items.map((item) => (
-            <details
-              key={item.q}
-              className="group rounded-2xl border border-border bg-surface px-6 py-5 shadow-card open:border-accent/40"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-ink">
+            <details key={item.q} className="group border-b border-line py-5 first:border-t">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium">
                 {item.q}
                 <span
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent transition-transform group-open:rotate-45"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-accent-soft text-xl leading-none text-accent-deep transition-transform group-open:rotate-45"
                   aria-hidden
                 >
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-muted leading-relaxed">{item.a}</p>
+              <p className="mt-3 max-w-xl leading-relaxed text-muted">{item.a}</p>
             </details>
           ))}
         </div>

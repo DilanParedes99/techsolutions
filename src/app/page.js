@@ -1,7 +1,15 @@
+/*
+  Plan (Taste Skill, tipo "software": agencia que vende páginas web)
+  Paleta 60-30-10: 60 % blanco #FFFFFF · 30 % negro · 10 % burdeos #6D001A.
+  Lo que se muestra: las páginas que hacemos (maquetas en código de negocios de
+  ejemplo en computadora y celular), íconos de línea y una banda oscura.
+  Secciones: hero · ejemplos por giro · por qué (banda oscura) · qué incluye ·
+  paquetes · proceso · preguntas · cotización · cierre.
+*/
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Showcase from "@/components/Showcase";
 import Problems from "@/components/Problems";
-import Audience from "@/components/Audience";
 import Benefits from "@/components/Benefits";
 import Plans from "@/components/Plans";
 import Process from "@/components/Process";
@@ -10,17 +18,14 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
-// Orden pensado como una conversación con el dueño del negocio:
-// qué ganas → ¿te pasa esto? → es para ti → qué incluye → cómo crecer
-// → qué tan fácil es → dudas → hablemos.
 export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main id="contenido">
         <Hero />
+        <Showcase />
         <Problems />
-        <Audience />
         <Benefits />
         <Plans />
         <Process />
