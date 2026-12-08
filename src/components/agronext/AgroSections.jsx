@@ -30,7 +30,7 @@ function Head({ kicker, headline, lead, dark = false }) {
 export function AgroHero() {
   const h = agroHero;
   return (
-    <section id="top" className="on-dark grid-bg relative flex min-h-[100svh] flex-col overflow-hidden bg-dark pt-16 text-white">
+    <section id="top" className="on-dark aurora relative flex min-h-[100svh] flex-col overflow-hidden bg-dark pt-16 text-white">
       <div aria-hidden className="pointer-events-none absolute -right-40 top-1/4 h-[520px] w-[520px] rounded-full bg-glow/20 blur-[120px]" />
       <div className="wrap relative grid flex-1 items-center gap-14 py-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
@@ -113,7 +113,7 @@ export function AgroStructure() {
             ))}
           </ol>
         </div>
-        <div className="grid-bg rounded-lg bg-dark p-5 md:p-10 lg:col-span-7">
+        <div className="aurora aurora-soft rounded-lg bg-dark p-5 md:p-10 lg:col-span-7">
           <ScreenFrame src={s.image.src} alt={s.image.alt} />
         </div>
       </div>
@@ -153,7 +153,7 @@ export function AgroModules() {
 export function AgroRoles() {
   const r = agroRoles;
   return (
-    <section className="on-dark grid-bg bg-dark py-24 text-white md:py-32">
+    <section className="on-dark aurora bg-dark py-24 text-white md:py-32">
       <div className="wrap">
         <Head {...r} dark />
         <ul className="mt-12 grid gap-px overflow-hidden rounded-md border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">

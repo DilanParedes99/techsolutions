@@ -1,5 +1,6 @@
 import { Geist } from "next/font/google";
 import "./globals.css";
+import RevealObserver from "@/components/RevealObserver";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -7,9 +8,9 @@ const geist = Geist({
   weight: ["400", "500", "600"],
 });
 
-const title = "techsolution — Páginas web para negocios locales";
+const title = "techsolution — Páginas web y software a la medida para negocios";
 const description =
-  "Hacemos la página web de tu barbería, panadería, taller o restaurante: aparece en Google, se ve bien en el celular y tus clientes te escriben por WhatsApp. Cotización sin costo.";
+  "Empieza con tu página: que te encuentren en Google y te escriban por WhatsApp. Crece con tu propio sistema para pedidos, citas o inventario, hecho a la medida de cómo trabajas. Cotización sin costo.";
 
 export const metadata = {
   metadataBase: new URL("https://www.techsolution.example"),
@@ -28,12 +29,17 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0A0A0A",
+  themeColor: "#0B1B33",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es-MX" data-type="software" className={geist.variable}>
+    <html lang="es-MX" data-type="software" className={geist.variable} suppressHydrationWarning>
+      <head>
+        {/* Marca que hay JavaScript antes de pintar, para que las entradas al
+            hacer scroll no muestren el contenido y luego lo escondan. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="font-sans bg-bg text-ink antialiased">
         <a
           href="#contenido"
@@ -42,6 +48,7 @@ export default function RootLayout({ children }) {
           Saltar al contenido
         </a>
         {children}
+        <RevealObserver />
       </body>
     </html>
   );

@@ -37,8 +37,8 @@ export default function AgroTour() {
           ))}
         </div>
 
-        <div className="grid-bg mt-8 rounded-lg bg-dark p-5 md:p-10">
-          <div key={screen.src} className="mx-auto max-w-[1024px] animate-[fadeIn_.3s_ease]">
+        <div className="aurora aurora-soft mt-8 rounded-lg bg-dark p-5 md:p-10">
+          <div key={screen.src} className="mx-auto max-w-[1024px] animate-[fadeIn_.45s_ease-out]">
             <ScreenFrame src={screen.src} alt={`Pantalla de ${screen.label} en AgroNext`} sizes="(min-width: 1100px) 1024px, 100vw" />
             <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-white/85" aria-live="polite">
               <span className="font-medium text-white">{screen.label}.</span> {screen.text}

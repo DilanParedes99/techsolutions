@@ -2,36 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Paleta 60-30-10 ────────────────────────────────────────────────────
-   Colores de marca: negro #000000, burdeos #6D001A, blanco #FFFFFF.
+/* ── Paleta 60-30-10 · azul marino y turquesa (prueba) ─────────────────
    Valores en "R G B" para que Tailwind pueda aplicar transparencias.
-     60 %  blanco   fondo general y tarjetas
-     30 %  negro    hero, banda oscura, paquete destacado y pie
-     10 %  burdeos  botón principal, enlaces y detalles               */
+     60 %  gris azulado muy claro  fondo general y tarjetas blancas
+     30 %  azul marino #0B1B33     hero, banda oscura, paquete destacado y pie
+     10 %  turquesa #0EA5A4        botón principal, enlaces y detalles      */
 :root {
-  --c-bg: 255 255 255;
+  --c-bg: 246 248 251;            /* #F6F8FB */
   --c-surface: 255 255 255;
-  --c-line: 230 228 228;
-  --c-ink: 10 10 10;
-  --c-muted: 74 72 72;            /* 9.1:1 sobre blanco */
-  --c-dark: 10 10 10;
-  --c-on-dark-muted: 184 180 180; /* 9.6:1 sobre negro */
-  --c-glow: 224 96 126;           /* burdeos claro para detalles sobre negro, 5.8:1 */
-  --c-accent: 109 0 26;           /* #6D001A */
-  --c-accent-hover: 138 10 38;
-  --c-on-accent: 255 255 255;     /* 12.6:1 */
-  --c-accent-text: 109 0 26;
-  --c-accent-soft: 246 230 234;
-  --c-focus: 109 0 26;
+  --c-line: 227 232 239;          /* #E3E8EF */
+  --c-ink: 11 27 51;              /* #0B1B33 */
+  --c-muted: 71 85 105;           /* #475569, 7.2:1 sobre el fondo */
+  --c-dark: 11 27 51;             /* #0B1B33 */
+  --c-on-dark-muted: 180 192 211; /* #B4C0D3, 9:1 sobre azul marino */
+  --c-glow: 95 214 213;           /* #5FD6D5, detalles sobre azul marino */
+  --c-accent: 14 165 164;         /* #0EA5A4 */
+  --c-accent-hover: 44 195 194;
+  --c-on-accent: 11 27 51;        /* texto azul marino sobre turquesa, 5.7:1 */
+  --c-accent-text: 10 110 109;    /* #0A6E6D, 5.6:1 sobre el fondo y 5.3:1 sobre accent-soft */
+  --c-accent-soft: 221 244 243;   /* #DDF4F3 */
+  --c-focus: 10 110 109;
+  /* Curva de movimiento común: arranca rápido y se asienta suave. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Para entradas: menos brusca al arrancar, así el movimiento se alcanza a ver. */
+  --ease-enter: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Manchas de luz del fondo aurora. */
+  --c-aurora-1: 14 165 164;       /* turquesa */
+  --c-aurora-2: 59 110 240;       /* azul */
+  --c-aurora-3: 95 214 213;       /* turquesa claro */
 }
 
-/* Sobre negro el burdeos de marca casi no se distingue (1.6:1), así que en
-   las zonas oscuras el botón usa un burdeos más luminoso (3.2:1 contra el
-   negro, texto blanco a 6.1:1). */
+/* En las zonas azul marino el turquesa se distingue bien (5.7:1), así que
+   solo cambia el foco a blanco. */
 .on-dark {
-  --c-accent: 192 22 60;
-  --c-accent-hover: 214 36 76;
-  --c-on-accent: 255 255 255;
+  --c-accent-hover: 44 195 194;
   --c-focus: 255 255 255;
 }
 
@@ -98,27 +102,152 @@ section[id] {
 
 /* Entrada del hero, una sola vez al cargar. */
 @keyframes enter {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: none; }
 }
 .enter {
-  animation: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: enter 1s var(--ease-enter) both;
 }
-.enter-2 { animation-delay: 0.12s; }
-.enter-3 { animation-delay: 0.24s; }
-.enter-4 { animation-delay: 0.36s; }
+.enter-2 { animation-delay: 0.18s; }
+.enter-3 { animation-delay: 0.36s; }
+.enter-4 { animation-delay: 0.54s; }
 
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-/* Cuadrícula tenue del hero (fondo tecnológico, solo CSS). */
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* ── Entradas al hacer scroll ────────────────────────────────────────────
+   RevealObserver pone data-in la primera vez que el bloque entra en pantalla.
+   Se usa animation con fill "backwards" (y no transition ni "both") para que,
+   al terminar, el elemento vuelva a sus estilos normales y el hover de las
+   tarjetas siga funcionando sin retraso.
+     data-reveal        el bloque entra completo
+     data-reveal-group  cada hijo entra 120 ms después del anterior (--i)
+     data-reveal-steps  la línea del proceso se dibuja y los pasos aparecen   */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); }
+}
+.js [data-reveal]:not([data-in]),
+.js [data-reveal-group]:not([data-in]) > * {
+  opacity: 0;
+}
+[data-reveal][data-in],
+[data-reveal-group][data-in] > * {
+  animation: reveal 900ms var(--ease-enter) backwards;
+}
+[data-reveal-group][data-in] > * {
+  animation-delay: calc(min(var(--i, 0), 6) * 120ms);
+}
+
+/* Proceso: la línea crece de izquierda a derecha y cada paso aparece cuando
+   la línea llega a él. */
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+}
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes step-icon {
+  from { transform: scale(0.85); }
+}
+.step-line {
+  transform-origin: left;
+}
+.js [data-reveal-steps]:not([data-in]) .step-line {
+  transform: scaleX(0);
+}
+.js [data-reveal-steps]:not([data-in]) .step {
+  opacity: 0;
+}
+[data-reveal-steps][data-in] .step-line {
+  /* Ritmo casi constante: la línea "llega" a cada paso a tiempo. */
+  animation: line-grow 1400ms cubic-bezier(0.3, 0.2, 0.5, 1) backwards;
+}
+[data-reveal-steps][data-in] .step {
+  animation: step-in 700ms var(--ease-enter) backwards;
+  animation-delay: calc(var(--i, 0) * 260ms + 50ms);
+}
+[data-reveal-steps][data-in] .step-icon {
+  animation: step-icon 700ms var(--ease-enter) backwards;
+  animation-delay: calc(var(--i, 0) * 260ms + 50ms);
+}
+
+/* Preguntas: la respuesta se despliega en lugar de saltar. Solo en
+   navegadores que conocen ::details-content; los demás la abren como antes. */
+@supports selector(::details-content) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size 420ms var(--ease-enter), content-visibility 420ms allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+  .faq-answer {
+    opacity: 0;
+    transition: opacity 350ms ease-out 80ms;
+  }
+  .faq-item[open] .faq-answer {
+    opacity: 1;
+  }
+  /* Cerrada, la respuesta no se pinta y el navegador no tiene un "antes"
+     desde el cual transicionar; @starting-style se lo da. */
+  @starting-style {
+    .faq-item[open] .faq-answer {
+      opacity: 0;
+    }
+  }
+}
+
+/* Mensaje de éxito del formulario: la tarjeta aparece y la palomita se dibuja. */
+@keyframes success-in {
+  from { opacity: 0; transform: scale(0.96); }
+}
+@keyframes check-draw {
+  from { stroke-dashoffset: 24; }
+}
+.success-in {
+  animation: success-in 600ms var(--ease-enter) backwards;
+}
+.check-draw {
+  stroke-dasharray: 24;
+  animation: check-draw 650ms var(--ease-enter) 300ms backwards;
+}
+
+/* Aurora: manchas de luz difusas que se mueven muy despacio detrás del
+   contenido. Solo CSS; el movimiento usa transform (no repinta) y se detiene
+   con "reducir movimiento". Las manchas quedan a la derecha para que el texto
+   de la izquierda siempre tenga el azul marino detrás. */
+.aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.aurora::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 72% 16%, rgb(var(--c-aurora-1) / 0.55), transparent 34%),
+    radial-gradient(circle at 56% 86%, rgb(var(--c-aurora-2) / 0.45), transparent 36%),
+    radial-gradient(circle at 96% 66%, rgb(var(--c-aurora-3) / 0.35), transparent 30%);
+  filter: blur(30px);
+  animation: aurora 26s ease-in-out infinite alternate;
+}
+/* Versión más tenue para paneles dentro de una sección clara. */
+.aurora-soft::before {
+  opacity: 0.6;
+}
+@keyframes aurora {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4%, 3%, 0) scale(1.08); }
+  to { transform: translate3d(3%, -2%, 0) scale(1.02); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -128,6 +257,21 @@ section[id] {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  /* Con "reducir movimiento" las entradas quedan como un desvanecido corto,
+     sin desplazamiento, para que el contenido no aparezca de golpe. */
+  [data-reveal][data-in],
+  [data-reveal-group][data-in] > *,
+  [data-reveal-steps][data-in] .step {
+    animation: fade-in-quick 300ms ease-out backwards !important;
+    animation-delay: 0s !important;
+  }
+  [data-reveal-steps][data-in] .step-line,
+  [data-reveal-steps][data-in] .step-icon {
+    animation: none !important;
+  }
+}
+@keyframes fade-in-quick {
+  from { opacity: 0; }
 }
 
 details > summary::-webkit-details-marker {

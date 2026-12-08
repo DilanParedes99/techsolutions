@@ -11,7 +11,7 @@ export const site = {
   // Número de WhatsApp en formato internacional, solo dígitos (ej. "5215512345678").
   // Mientras esté vacío, el botón flotante de WhatsApp no se muestra.
   whatsapp: "",
-  whatsappMessage: "Hola, me interesa una página web para mi negocio.",
+  whatsappMessage: "Hola, me interesa una página web o un sistema para mi negocio.",
   // La acción principal: se escribe igual en el menú, el hero y el cierre.
   primaryAction: "Pide tu cotización",
 };
@@ -26,11 +26,35 @@ export const nav = [
 ];
 
 export const hero = {
-  kicker: "Para negocios chicos y medianos",
-  headline: "Páginas web para los negocios de tu colonia",
-  lead: "Hacemos la página de tu barbería, panadería, taller o restaurante: aparece en Google, se ve bien en el celular y tus clientes te escriben por WhatsApp.",
+  kicker: "Para negocios que quieren crecer",
+  headline: "Empieza con tu página. Crece con tu propio sistema.",
+  lead: "Primero, que tus clientes te encuentren en Google y te escriban por WhatsApp. Después, cuando lo necesites, un sistema para tus pedidos, citas o inventario, hecho a la medida de cómo trabajas.",
   fact: "Cotización sin costo · Respuesta en menos de 24 horas hábiles",
-  secondaryLabel: "Ver ejemplos",
+  secondaryLabel: "Ver lo que hacemos",
+  // La imagen cuenta la misma historia con un solo negocio (ficticio): la
+  // página de la panadería en el celular y, en la computadora, el sistema con
+  // el que la panadería lleva sus pedidos.
+  imageLabel:
+    "Ejemplo: la página de Panadería La Espiga en un celular y, en la computadora, el sistema donde la panadería lleva sus pedidos del día.",
+  notice: { title: "Nuevo pedido desde tu página", text: "Pastel de chocolate · para el sábado" },
+  app: {
+    domain: "sistema.panaderialaespiga.mx",
+    app: "La Espiga",
+    color: "#9D3C5E",
+    screen: "Pedidos de hoy",
+    action: "Nuevo pedido",
+    nav: ["Inicio", "Pedidos", "Inventario", "Clientes", "Reportes"],
+    kpis: [["Pedidos hoy", "24"], ["Por entregar", "7"], ["Por agotarse", "3"]],
+    cols: ["Cliente", "Pedido", "Entrega", "Estado"],
+    rows: [
+      // Textos cortos: en el hero la tabla es angosta.
+      ["Ana Torres", "Tres leches", "11:00", "Listo", "ok"],
+      ["Café Centro", "Conchas", "12:30", "En el horno", "wait"],
+      ["Salón Arcos", "Pastel", "17:00", "En el horno", "wait"],
+      ["Luis Ramírez", "Rosca", "18:00", "Listo", "ok"],
+      ["Hotel Plaza", "Bolillos", "19:30", "Falta harina", "no"],
+    ],
+  },
 };
 
 // Negocios ficticios de muestra: así se vería la página de cada giro.
@@ -125,23 +149,125 @@ export const examples = [
 
 export const showcase = {
   kicker: "Ejemplos",
-  headline: "Así se vería la página de tu negocio",
-  lead: "Tu información, tus servicios y un botón para que te escriban. Elige un giro para ver el ejemplo en computadora y en celular.",
-  note: "También hacemos páginas para florerías, consultorios, gimnasios, estéticas y tiendas.",
+  headline: "Así se vería lo que hacemos para ti",
+  modes: [
+    {
+      id: "paginas",
+      label: "Páginas para negocios",
+      lead: "Tu información, tus servicios y un botón para que te escriban. Elige un giro para ver el ejemplo en computadora y en celular.",
+      note: "También hacemos páginas para florerías, consultorios, gimnasios, estéticas y tiendas.",
+    },
+    {
+      id: "software",
+      label: "Software a la medida",
+      lead: "Sistemas hechos para la forma en que ya trabajas: inventarios, citas, ventas, reportes. Elige uno para ver cómo se vería.",
+      note: "Los datos de las pantallas son de ejemplo. Si tu operación vive en hojas de Excel, WhatsApp y libretas, platícanos cómo trabajas.",
+    },
+  ],
 };
+
+// Ejemplos de software a la medida (datos inventados para la maqueta).
+// status: "ok" verde, "wait" ámbar, "no" rojo.
+export const customSoftware = [
+  {
+    label: "Inventario y pedidos",
+    title: "Inventario y pedidos para tu distribuidora",
+    text: "Sabes qué tienes en cada almacén, qué se vendió y qué hay que pedir, sin hojas de Excel sueltas.",
+    points: ["Existencias por sucursal en tiempo real", "Pedidos de clientes con su estado", "Aviso cuando un producto está por agotarse"],
+    domain: "sistema.distribuidoraelpuente.mx",
+    app: "El Puente",
+    color: "#1D4ED8",
+    screen: "Pedidos de hoy",
+    action: "Nuevo pedido",
+    nav: ["Inicio", "Pedidos", "Inventario", "Clientes", "Reportes"],
+    kpis: [["Pedidos hoy", "38"], ["Por entregar", "12"], ["Por agotarse", "5"]],
+    cols: ["Cliente", "Producto", "Cantidad", "Estado"],
+    rows: [
+      ["Abarrotes Lupita", "Aceite 1 L", "24 cajas", "Entregado", "ok"],
+      ["Tienda San Juan", "Arroz 1 kg", "10 bultos", "En ruta", "wait"],
+      ["Minisúper Centro", "Frijol 1 kg", "8 bultos", "En ruta", "wait"],
+      ["Cremería La Vaca", "Azúcar 2 kg", "15 bultos", "Sin existencia", "no"],
+      ["Tienda El Sol", "Harina 1 kg", "6 bultos", "Entregado", "ok"],
+    ],
+  },
+  {
+    label: "Agenda y citas",
+    title: "Agenda en línea para consultorios y estéticas",
+    text: "Tus clientes reservan solos, reciben recordatorio y tú ves el día completo de cada persona del equipo.",
+    points: ["Reservas desde la página o WhatsApp", "Recordatorios automáticos", "Agenda por especialista o silla"],
+    domain: "citas.consultoriosantamaria.mx",
+    app: "Santa María",
+    color: "#0F766E",
+    screen: "Citas del martes",
+    action: "Agendar cita",
+    nav: ["Inicio", "Agenda", "Pacientes", "Servicios", "Reportes"],
+    kpis: [["Citas hoy", "21"], ["Confirmadas", "17"], ["Huecos libres", "4"]],
+    cols: ["Paciente", "Servicio", "Hora", "Estado"],
+    rows: [
+      ["Ana Torres", "Consulta general", "9:00", "Confirmada", "ok"],
+      ["Luis Méndez", "Limpieza dental", "10:30", "Confirmada", "ok"],
+      ["Rosa Pérez", "Revisión", "11:15", "Por confirmar", "wait"],
+      ["Jorge Díaz", "Consulta general", "12:00", "Canceló", "no"],
+      ["Sofía Ruiz", "Ortodoncia", "13:30", "Confirmada", "ok"],
+    ],
+  },
+  {
+    label: "Panel de ventas",
+    title: "Panel de ventas para varias sucursales",
+    text: "Las ventas de todas tus sucursales en una sola pantalla, para decidir con números y no con corazonadas.",
+    points: ["Ventas por sucursal y por día", "Productos más vendidos", "Reporte que llega solo cada lunes"],
+    domain: "panel.cafeteriaslaesquina.mx",
+    app: "La Esquina",
+    color: "#9A3412",
+    screen: "Ventas de la semana",
+    action: "Descargar reporte",
+    nav: ["Inicio", "Ventas", "Sucursales", "Productos", "Equipo"],
+    kpis: [["Ventas semana", "$84,200"], ["Ticket promedio", "$96"], ["Sucursal líder", "Centro"]],
+    cols: ["Sucursal", "Encargado", "Ventas", "Meta"],
+    rows: [
+      ["Centro", "Mariana G.", "$31,400", "Superada", "ok"],
+      ["Altozano", "Pedro L.", "$22,900", "Superada", "ok"],
+      ["Tres Marías", "Elena V.", "$17,300", "Cerca", "wait"],
+      ["Camelinas", "Raúl S.", "$12,600", "Abajo", "no"],
+      ["Total", "—", "$84,200", "Cerca", "wait"],
+    ],
+  },
+];
+
 
 // Proyectos reales ya entregados. `screens` son capturas del sitio publicado
 // (public/proyectos). No agregar proyectos sin algo publicado que mostrar.
 export const projects = {
   kicker: "Proyectos",
   headline: "Lo que ya construimos",
-  lead: "Además de páginas para negocios, hacemos plataformas a la medida: registros, sistemas para administrar tu operación y resultados en vivo.",
+  lead: "Páginas para personas y negocios, plataformas a la medida y nuestro propio software. Elige un proyecto para verlo en grande.",
+  // Para agregar un proyecto, copia un bloque. media.desktop es una captura de
+  // computadora (1200 × 750) y media.phones, capturas de celular (390 × 844).
   items: [
     {
-      name: "Quiniela Ciudadana Mundial 2026",
-      client: "Marco Polo Aguirre",
+      name: "Marco Polo Aguirre",
+      kind: "Páginas web",
       place: "Morelia, Michoacán",
-      kind: "Plataforma web",
+      summary:
+        "Sitio personal de un diputado local que reúne su biografía, su trayectoria por periodo, las acciones en las que participó y una galería de recorridos.",
+      features: [
+        "Trayectoria ordenada por periodo legislativo",
+        "Acciones con la fuente enlazada",
+        "Galería de recorridos con fotos ampliables",
+        "Enlaces a sus redes sociales",
+      ],
+      url: "https://marcopoloaguirre.vercel.app",
+      urlLabel: "Ver el sitio",
+      external: true,
+      media: {
+        desktop: { src: "/proyectos/marco-polo-escritorio.jpg", alt: "Inicio del sitio de Marco Polo Aguirre en computadora, con su nombre en grande y su fotografía", width: 1200, height: 750 },
+        phones: [{ src: "/proyectos/marco-polo-celular.jpg", alt: "El mismo sitio en un celular" }],
+      },
+    },
+    {
+      name: "Quiniela Ciudadana Mundial 2026",
+      kind: "Software a la medida",
+      place: "Morelia, Michoacán",
       summary:
         "Una dinámica gratuita del Mundial 2026 para los habitantes de Morelia. Cada participante se registraba en la fase del torneo que quería jugar, capturaba sus pronósticos y seguía su lugar en la tabla.",
       features: [
@@ -152,13 +278,36 @@ export const projects = {
       ],
       url: "https://quiniela-drab.vercel.app",
       urlLabel: "Ver la plataforma",
-      screens: [
-        { src: "/proyectos/quiniela-inicio.jpg", alt: "Pantalla de inicio de la Quiniela Ciudadana Mundial 2026 con la ilustración de Marco Polo Aguirre" },
-        { src: "/proyectos/quiniela-bases.jpg", alt: "Bases oficiales de la quiniela: participantes, registro por fases y puntos" },
+      external: true,
+      media: {
+        phones: [
+          { src: "/proyectos/quiniela-inicio.jpg", alt: "Pantalla de inicio de la Quiniela Ciudadana Mundial 2026 con la ilustración de Marco Polo Aguirre" },
+          { src: "/proyectos/quiniela-bases.jpg", alt: "Bases oficiales de la quiniela: participantes, registro por fases y puntos" },
+        ],
+      },
+    },
+    {
+      name: "AgroNext",
+      kind: "Producto propio",
+      place: "Para ranchos y empaques",
+      summary:
+        "Nuestro sistema para el campo: parcelas, cosechas, nómina de cuadrillas, inocuidad, empaque y costos en un solo lugar.",
+      features: [
+        "Costo real por kilo en cada parcela",
+        "Control de carencias y trazabilidad para exportar",
+        "Nómina por jornal o por destajo",
+        "Tablero con superficie, cosecha, ventas y mermas",
       ],
+      url: "/agronext",
+      urlLabel: "Conocer AgroNext",
+      external: false,
+      media: {
+        desktop: { src: "/agronext/dashboard.jpg", alt: "Tablero de AgroNext con superficie, cosecha, ventas y mermas", width: 1024, height: 640 },
+      },
     },
   ],
 };
+
 
 // Bloque del inicio que lleva a la página del producto.
 export const productTeaser = {

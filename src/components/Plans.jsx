@@ -5,18 +5,19 @@ export default function Plans() {
   return (
     <section id="paquetes" className="screen">
       <div className="wrap">
-        <div className="max-w-2xl">
+        <div data-reveal className="max-w-2xl">
           <p className="kicker">{plans.kicker}</p>
           <h2 className="h2">{plans.headline}</h2>
           <p className="lead mt-6">{plans.lead}</p>
         </div>
 
-        <ol className="mt-12 grid gap-4 md:grid-cols-3">
+        <ol data-reveal-group className="mt-12 grid gap-4 md:grid-cols-3">
           {plans.items.map((p, i) => {
             const featured = Boolean(p.badge);
             return (
               <li
                 key={p.name}
+                style={{ "--i": i }}
                 className={`flex flex-col rounded-md p-7 md:p-8 ${
                   featured ? "on-dark bg-dark text-white" : "border border-line bg-surface"
                 }`}

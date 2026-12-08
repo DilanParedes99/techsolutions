@@ -5,13 +5,13 @@ export default function Benefits() {
   return (
     <section id="incluye" className="screen">
       <div className="wrap">
-        <div className="max-w-2xl">
+        <div data-reveal className="max-w-2xl">
           <p className="kicker">{benefits.kicker}</p>
           <h2 className="h2">{benefits.headline}</h2>
         </div>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {benefits.items.map((item) => (
-            <li key={item.title} className="card">
+        <ul data-reveal-group className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {benefits.items.map((item, i) => (
+            <li key={item.title} className="card" style={{ "--i": i }}>
               <span className="grid h-11 w-11 place-items-center rounded-sm bg-accent-soft text-accent-deep">
                 <Icon name={item.icon} size={22} />
               </span>

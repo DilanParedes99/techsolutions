@@ -114,3 +114,84 @@ export function PhoneMock({ ex, className = "" }) {
     </div>
   );
 }
+
+// Pantalla de un sistema a la medida (inventario, agenda, panel de ventas):
+// menú lateral, indicadores y una tabla. También es una maqueta en código.
+const pill = {
+  ok: "bg-[#DCFCE7] text-[#166534]",
+  wait: "bg-[#FEF3C7] text-[#92400E]",
+  no: "bg-[#FEE2E2] text-[#991B1B]",
+};
+
+// className lleva el redondeo: "rounded-t-md" cuando va anclada abajo de un
+// panel y "rounded-md" cuando flota.
+export function AppMock({ app, className = "rounded-t-md" }) {
+  return (
+    <div className={`overflow-hidden bg-white shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)] ${className}`}>
+      <div className="flex items-center gap-3 border-b border-[#E5E7EB] bg-[#F3F4F6] px-4 py-2.5">
+        <div className="flex gap-1.5" aria-hidden>
+          <span className="h-2.5 w-2.5 rounded-full bg-[#F87171]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#34D399]" />
+        </div>
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded bg-white px-3 py-1 text-[11px] text-[#6B7280]">
+          <Icon name="lock" size={11} />
+          <span className="truncate">{app.domain}</span>
+        </div>
+      </div>
+
+      <div className="grid min-h-[400px] text-[#111827] sm:grid-cols-[160px_minmax(0,1fr)]">
+        <div className="hidden flex-col gap-1 bg-[#0F172A] px-3 py-4 text-[#CBD5E1] sm:flex">
+          <span className="px-2 pb-3 text-[13px] font-semibold text-white">{app.app}</span>
+          {app.nav.map((n, i) => (
+            <span
+              key={n}
+              className="rounded px-2 py-1.5 text-[12px]"
+              style={i === 1 ? { backgroundColor: `${app.color}55`, color: "#FFFFFF" } : undefined}
+            >
+              {n}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-3.5 px-4 py-4 sm:px-5">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-[15px] font-semibold">{app.screen}</span>
+            <span className="shrink-0 rounded px-2.5 py-1.5 text-[11px] font-medium text-white" style={{ backgroundColor: app.color }}>
+              {app.action}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5">
+            {app.kpis.map(([label, value]) => (
+              <div key={label} className="rounded border border-[#E5E7EB] px-3 py-2.5">
+                <p className="text-[10.5px] leading-tight text-[#6B7280]">{label}</p>
+                <p className="mt-1 text-[17px] font-semibold tracking-tight sm:text-[19px]">{value}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="overflow-hidden rounded border border-[#E5E7EB] text-[12px]">
+            <div className="grid grid-cols-[2fr_1fr_1fr] gap-2 bg-[#F9FAFB] px-3 py-2 text-[11px] text-[#6B7280] sm:grid-cols-[2fr_1.4fr_1fr_1fr]">
+              <span>{app.cols[0]}</span>
+              <span className="hidden sm:block">{app.cols[1]}</span>
+              <span>{app.cols[2]}</span>
+              <span>{app.cols[3]}</span>
+            </div>
+            {app.rows.map(([a, b, c, d, s]) => (
+              <div
+                key={a}
+                className="grid grid-cols-[2fr_1fr_1fr] items-center gap-2 border-t border-[#F0F1F4] px-3 py-2 sm:grid-cols-[2fr_1.4fr_1fr_1fr]"
+              >
+                <span className="truncate">{a}</span>
+                <span className="hidden truncate text-[#4B5563] sm:block">{b}</span>
+                <span className="truncate">{c}</span>
+                <span className={`justify-self-start whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-medium ${pill[s]}`}>{d}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -8,7 +8,7 @@ export default function Contact({ copy = leadForm, source = "negocios", id = "co
   return (
     <section id={id} className="screen">
       <div className="wrap grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <div data-reveal className="lg:col-span-5">
           <p className="kicker">{copy.kicker}</p>
           <h2 className="h2">{copy.headline}</h2>
           <p className="lead mt-6">{copy.lead}</p>
@@ -23,7 +23,7 @@ export default function Contact({ copy = leadForm, source = "negocios", id = "co
             ))}
           </ul>
         </div>
-        <div className="rounded-md border border-line bg-surface p-6 lg:col-span-6 lg:col-start-7 md:p-10">
+        <div data-reveal className="rounded-md border border-line bg-surface p-6 lg:col-span-6 lg:col-start-7 md:p-10">
           <LeadForm copy={copy} source={source} />
         </div>
       </div>

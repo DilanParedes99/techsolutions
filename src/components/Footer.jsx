@@ -1,14 +1,14 @@
 import { footer, site, nav as homeNav, closing as homeClosing } from "@/content";
 import Mark from "./Mark";
 
-// Cierre en negro: la invitación con el botón principal y los enlaces.
+// Cierre en azul marino: la invitación con el botón principal y los enlaces.
 export default function Footer({
   closing = homeClosing,
   nav = homeNav,
   cta = { label: site.primaryAction, href: "#cotizacion" },
 }) {
   return (
-    <footer className="on-dark grid-bg bg-dark text-white">
+    <footer className="on-dark aurora bg-dark text-white">
       <div className="wrap py-20 md:py-28">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">

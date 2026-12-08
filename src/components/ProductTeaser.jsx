@@ -6,9 +6,9 @@ import Icon from "./Icon";
 // Es un aviso corto a propósito: el detalle vive en /agronext.
 export default function ProductTeaser() {
   return (
-    <section id="agronext" className="on-dark grid-bg overflow-hidden bg-dark py-24 text-white md:py-32">
+    <section id="agronext" className="on-dark aurora overflow-hidden bg-dark py-24 text-white md:py-32">
       <div className="wrap grid gap-14 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-5">
+        <div data-reveal className="lg:col-span-5">
           <p className="kicker-dark">{t.kicker}</p>
           <p className="text-[3rem] font-semibold leading-none tracking-display-xl md:text-[4rem]">{t.name}</p>
           <h2 className="mt-5 text-2xl leading-snug tracking-display md:text-[1.9rem]">{t.headline}</h2>
@@ -26,7 +26,7 @@ export default function ProductTeaser() {
             <Icon name="arrow" size={18} />
           </a>
         </div>
-        <div className="lg:col-span-7">
+        <div data-reveal className="lg:col-span-7">
           <ScreenFrame src={t.image.src} alt={t.image.alt} />
         </div>
       </div>
